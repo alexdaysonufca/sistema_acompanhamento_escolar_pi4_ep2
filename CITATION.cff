@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "TrAcEs — Trilha de Acompanhamento Estudantil"
+message: "Se você utilizar este software ou sua documentação, por favor cite-o utilizando os metadados abaixo."
+type: software
+authors:
+  - family-names: "Tomaz"
+    given-names: "Antonio Alex Dayson"
+  - family-names: "Tomaz"
+    given-names: "Maria Alexsandra"
+repository-code: "https://github.com/alexdaysonufca/sistema_acompanhamento_escolar_pi4_ep2"
+abstract: "Sistema de acompanhamento escolar desenvolvido na disciplina de Projeto Integrado 4 do curso de Análise e Desenvolvimento de Sistemas (UFCA)."
+keywords:
+  - "acompanhamento escolar"
+  - "educação"
+  - "sistema web"
+  - "UFCA"
+license: PolyForm-Noncommercial-1.0.0
+license-url: "https://polyformproject.org/licenses/noncommercial/1.0.0"
+version: "PI4-EP2"
+date-released: 2026-12-14
