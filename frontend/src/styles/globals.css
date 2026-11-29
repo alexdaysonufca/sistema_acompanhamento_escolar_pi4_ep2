@@ -1,0 +1,292 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #EEF2F7;
+  --bg-card: #FFFFFF;
+  --text-primary: #1A2332;
+  --header-bg: #1B4F8A;
+}
+
+html.high-contrast,
+.high-contrast {
+  --bg-primary: #000000;
+  --bg-card: #0A0A0A;
+  --text-primary: #FFFFFF;
+  --header-bg: #000000;
+  --background: #000000;
+  --foreground: #FFFFFF;
+  --card: #0A0A0A;
+  --card-foreground: #FFFFFF;
+  --border: #FEF08A;
+  --ring: #FEF08A;
+}
+
+/* Aplique estas variáveis às classes base */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Regras globais para mídias responsivas */
+img, svg, picture, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Contêiner de tabela com rolagem horizontal suave em telas pequenas */
+.table-responsive-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ============================================================================
+   MODO ALTO CONTRASTE (WCAG 2.1 AAA >= 7:1 — A11Y-02)
+   Cobre fundo, headings h1..h4, cards, tabelas, inputs, selects, botões, modais e rodapé
+   ============================================================================ */
+
+html.high-contrast,
+html.high-contrast body {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+
+html.high-contrast header,
+html.high-contrast nav,
+html.high-contrast footer,
+html.high-contrast aside,
+html.high-contrast main {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+
+html.high-contrast section,
+html.high-contrast article,
+html.high-contrast [role="dialog"],
+html.high-contrast [role="alertdialog"],
+html.high-contrast [class*="bg-white"],
+html.high-contrast [class*="bg-[#EEF2F7]"],
+html.high-contrast [class*="bg-[#FAFBFD]"],
+html.high-contrast [class*="bg-[#F8FAFD]"],
+html.high-contrast [class*="bg-[#F8FAFC]"],
+html.high-contrast [class*="bg-[#F0F4FA]"],
+html.high-contrast [class*="bg-[#E8EDF5]"],
+html.high-contrast [class*="bg-[#FFF"],
+html.high-contrast [class*="bg-[#F0FFF4]"],
+html.high-contrast [class*="bg-[#FEE2E2]"],
+html.high-contrast [class*="bg-[#FEF"],
+html.high-contrast [class*="bg-[#E6F0FA]"],
+html.high-contrast [class*="bg-[#E0F2FE]"],
+html.high-contrast [class*="bg-[#DCFCE7]"],
+html.high-contrast [class*="bg-[#F3E8FF]"],
+html.high-contrast [class*="bg-[#EEF2FF]"],
+html.high-contrast [class*="bg-[#F1F5F9]"],
+html.high-contrast [class*="bg-slate-"],
+html.high-contrast [class*="bg-gray-"],
+html.high-contrast [class*="bg-blue-"],
+html.high-contrast [class*="bg-sky-"],
+html.high-contrast [class*="bg-amber-"],
+html.high-contrast [class*="bg-red-"],
+html.high-contrast [class*="bg-green-"],
+html.high-contrast [class*="bg-emerald-"],
+html.high-contrast [class*="bg-teal-"],
+html.high-contrast [class*="bg-indigo-"],
+html.high-contrast [class*="bg-violet-"],
+html.high-contrast [class*="bg-gradient-"] {
+  background-color: #0A0A0A !important;
+  background-image: none !important;
+  border-color: #FEF08A !important;
+  color: #FFFFFF !important;
+}
+
+html.high-contrast h1,
+html.high-contrast h2,
+html.high-contrast h3,
+html.high-contrast h4,
+html.high-contrast h5,
+html.high-contrast h6 {
+  color: #FEF08A !important;
+}
+
+html.high-contrast p,
+html.high-contrast li,
+html.high-contrast td,
+html.high-contrast label,
+html.high-contrast dt,
+html.high-contrast dd,
+html.high-contrast strong,
+html.high-contrast [class*="text-[#"],
+html.high-contrast [class*="text-gray-"],
+html.high-contrast [class*="text-slate-"],
+html.high-contrast [class*="text-blue-"],
+html.high-contrast [class*="text-green-"],
+html.high-contrast [class*="text-red-"],
+html.high-contrast [class*="text-amber-"],
+html.high-contrast [class*="text-emerald-"],
+html.high-contrast [class*="text-teal-"] {
+  color: #FFFFFF !important;
+}
+
+html.high-contrast th {
+  background-color: #141414 !important;
+  color: #FEF08A !important;
+  border-color: #FEF08A !important;
+}
+
+html.high-contrast table,
+html.high-contrast thead,
+html.high-contrast tbody,
+html.high-contrast tr,
+html.high-contrast td {
+  border-color: #FEF08A !important;
+}
+
+html.high-contrast a {
+  color: #FEF08A !important;
+  text-decoration: underline !important;
+}
+
+html.high-contrast input,
+html.high-contrast select,
+html.high-contrast textarea {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #FEF08A !important;
+}
+
+html.high-contrast input::placeholder,
+html.high-contrast textarea::placeholder {
+  color: #E2E8F0 !important;
+  opacity: 1 !important;
+}
+
+html.high-contrast option {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+
+html.high-contrast button {
+  background-color: #000000 !important;
+  color: #FEF08A !important;
+  border-color: #FEF08A !important;
+  /* A11Y-05: todo botão tem contorno visível no alto contraste */
+  border-width: 2px !important;
+  border-style: solid !important;
+}
+
+/* A11Y-03: avatares no alto contraste: preto com borda amarela */
+html.high-contrast .avatar {
+  background-color: #000000 !important;
+  color: #FEF08A !important;
+  border: 2px solid #FEF08A !important;
+}
+
+html.high-contrast button:hover:not(:disabled),
+html.high-contrast button[aria-current="page"],
+html.high-contrast button[aria-pressed="true"] {
+  background-color: #FEF08A !important;
+  color: #000000 !important;
+}
+
+html.high-contrast button:hover:not(:disabled) *,
+html.high-contrast button[aria-current="page"] *,
+html.high-contrast button[aria-pressed="true"] * {
+  color: #000000 !important;
+}
+
+html.high-contrast code,
+html.high-contrast pre {
+  background-color: #000000 !important;
+  color: #FEF08A !important;
+  border: 1px solid #FEF08A !important;
+}
+
+/* Preserva placa branca contrastada nos pictogramas oficiais PCD */
+html.high-contrast .pcd-contrast-plate {
+  background-color: #FFFFFF !important;
+  border-color: #FEF08A !important;
+}
+
+/* Regras de impressão otimizada (@media print) */
+@media print {
+  body {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  #main-nav,
+  [role="navigation"],
+  footer,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .bg-white,
+  .bg-[#EEF2F7],
+  .bg-[#F8FAFD] {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-color: #CBD5E1 !important;
+  }
+}
+
+/* Respeito a preferências do Sistema Operacional: Redução de Movimento (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Indicadores de foco universais de alto contraste para navegação por teclado */
+:focus-visible {
+  outline: 2px solid #FACC15 !important; /* Amarelo ouro de alto contraste */
+  outline-offset: 2px !important;
+}
+
+/* Evita projeção de contorno além do viewport 375px em landmarks focados programaticamente */
+main[tabindex="-1"]:focus,
+main[tabindex="-1"]:focus-visible,
+header[tabindex="-1"]:focus,
+header[tabindex="-1"]:focus-visible,
+footer[tabindex="-1"]:focus,
+footer[tabindex="-1"]:focus-visible {
+  outline: none !important;
+}
+
+html.high-contrast :focus-visible,
+.high-contrast :focus-visible {
+  outline: 3px solid #FEF08A !important;
+  outline-offset: 3px !important;
+}
+
+/* A11Y-07: no celular, caixas de seleção e opções com 24 px e o rótulo inteiro como área de toque */
+@media (max-width: 639px) {
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+  label:has(> input[type="checkbox"]),
+  label:has(> input[type="radio"]) {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+}
