@@ -1,0 +1,132 @@
+name: CI - TrAcEs (Integração Contínua)
+run-name: "CI - TrAcEs (${{ inputs.motivo || github.ref_name }})"
+
+# ==============================================================================
+# TrAcEs — Trilha de Acompanhamento Estudantil
+# Projeto Integrado 4 (Integração de Sistemas) — EP1 (CI/CD) e EP2 (API RESTful)
+# Pipeline de Integração Contínua (CI) via GitHub Actions
+# ==============================================================================
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+  # Permite disparar o pipeline manualmente (aba Actions ou "gh workflow run")
+  workflow_dispatch:
+    inputs:
+      motivo:
+        description: "Motivo da execução manual (opcional)"
+        required: false
+        default: "Validação manual sob demanda"
+
+# Cancela execuções concorrentes anteriores na mesma branch/PR para economizar recursos
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Princípio do menor privilégio: o pipeline apenas lê o código (não escreve no repositório)
+permissions:
+  contents: read
+
+jobs:
+  # ----------------------------------------------------------------------------
+  # Job 1: Backend CI — Validação de Regras de Negócio e Suíte de Testes
+  # ----------------------------------------------------------------------------
+  backend-ci:
+    name: "Backend CI (Compileall, Pytest, Isolamento SQLite & Documentação)"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      - name: Clonar o repositório (Checkout)
+        uses: actions/checkout@v5
+
+      - name: Configurar o ambiente Python 3.12 com Cache do Pip
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "backend/requirements.txt"
+
+      - name: Atualizar pip e instalar dependências do backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      - name: Verificação de compilação sintática do backend (build check)
+        run: |
+          python -m compileall -q backend/src backend/main.py
+
+      - name: Executar suíte de testes automatizados com Pytest
+        run: |
+          python -m pytest -v --junitxml=reports/pytest-results.xml
+
+      - name: Documentação — cópias geradas iguais aos originais (sync_docs)
+        run: |
+          python scripts/sync_docs.py --verificar
+
+      - name: Documentação — links relativos e âncoras dos Markdown
+        run: |
+          python scripts/verificar_links_md.py
+
+      - name: Documentação — markdownlint
+        run: |
+          npx --yes markdownlint-cli2@0.25.0 "**/*.md"
+
+      - name: Persistir relatório de testes (JUnit XML) como Artefato
+        uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: pytest-results-report
+          path: reports/pytest-results.xml
+          retention-days: 14
+          if-no-files-found: warn
+
+  # ----------------------------------------------------------------------------
+  # Job 2: Frontend CI — Validação de Dependências, Tipos, Vitest e Build Vite
+  # ----------------------------------------------------------------------------
+  frontend-ci:
+    name: "Frontend CI (npm ci, Typecheck, Vitest & Build Vite)"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Clonar o repositório (Checkout)
+        uses: actions/checkout@v5
+
+      - name: Configurar o ambiente Node.js 22.20.0 com Cache do NPM
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22.20.0"
+          cache: "npm"
+          cache-dependency-path: "frontend/package-lock.json"
+
+      - name: Instalação determinística de dependências (npm ci)
+        run: npm ci
+
+      - name: Verificação de tipos TypeScript (tsc --noEmit)
+        run: npm run typecheck
+
+      - name: Testes automatizados do frontend (Vitest)
+        run: npm test -- --reporter=default --reporter=junit --outputFile=../reports/vitest-results.xml
+
+      - name: Persistir relatório de testes do frontend (JUnit XML) como Artefato
+        uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: vitest-results-report
+          path: reports/vitest-results.xml
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Compilação do bundle de produção (Vite Build / esbuild)
+        run: npm run build
