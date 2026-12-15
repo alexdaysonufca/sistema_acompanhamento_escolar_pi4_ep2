@@ -88,6 +88,56 @@ A API RESTful do TrAcEs implementa **86 rotas (150 operações)** utilizando os 
    - Agenda e comunicação: `/api/aee/slots`, `/api/aee/appointments` (reserva atômica com `409` em conflito e validação de público/data), `/api/aee/messages` e `/api/aee/documents` (envio de materiais didáticos para acessibilização).
    - Ciclo pedagógico e exportações: `/api/aee/sessions`, `/api/aee/reports/attendances` (multi-filtro), `/api/aee/pei` + `.../export`, `/api/aee/pei-annual-reports` + `.../export`, `/api/aee/teacher/students-with-disabilities`, `/api/aee/inclusive-practices` e `/api/aee/final-strategy-reports` + `.../export` (`HTML`, `DOC` e `Markdown`).
 
+#### Evidências das Rotas Implementadas
+
+![Swagger UI — rotas de Sistema, Autenticação e Estudantes, com o CRUD completo de estudantes](evidencias/relatorio/relatorio-01-rotas-sistema-autenticacao-estudantes.png)
+
+A rota raiz `GET /` devolve `200 OK` com um JSON de status e os links da documentação ([`server.py`](../../backend/src/presentation/server.py)):
+
+```python
+if path == "/":
+    return self._send_json({
+        "status": "ok",
+        "mensagem": "API TrAcEs em funcionamento",
+        "system": "TrAcEs — Trilha de Acompanhamento Estudantil API",
+        "version": "1.0.0",
+        "docs_url": "/docs",
+        "apidocs_url": "/apidocs/",
+        "openapi_url": "/openapi.json",
+        "apispec_url": "/apispec_1.json",
+    })
+```
+
+Na exclusão, o controlador devolve `None` quando o registro é removido, e o servidor responde `204 No Content` sem corpo e sem `Content-Type`; um ID inexistente sai como `404` em JSON:
+
+```python
+# 1. Excluir Estudante: DELETE /api/students/{student_id}
+if len(parts) == 3 and parts[:2] == ["api", "students"]:
+    student_id, err = self._parse_int_id(parts[2], "student_id")
+    if err:
+        return self._send_json(err, 400)
+    return self._dispatch_result(self.student_ctrl.delete_student(student_id), 204)
+
+# resultado None (exclusão concluída) vira 204; erros saem em JSON com o código do erro
+def _dispatch_result(self, res: Optional[dict], success_code: int = 200):
+    if res is None:
+        return self._send_no_content()
+    if isinstance(res, dict) and "error" in res:
+        return self._send_json(res, res.get("code", 400))
+    return self._send_json(res, success_code)
+
+def _send_no_content(self):
+    """Envia resposta HTTP 204 No Content rigorosamente sem corpo e sem Content-Type."""
+    self.send_response(204)
+    self._set_security_and_cors_headers(content_type=None)
+    self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+    self.end_headers()
+```
+
+![Swagger UI — GET /api/students/{id} depois da exclusão: 404 Not Found com a mesma mensagem da consulta, atualização e exclusão](evidencias/relatorio/relatorio-02-get-404-apos-exclusao.png)
+
+![Swagger UI — POST /api/teacher/grades/bulk: notas lançadas em lote e gravadas no SQLite (201 Created)](evidencias/relatorio/relatorio-03-notas-em-lote-201.png)
+
 ### b) Ferramenta de Documentação da API e Estruturação
 
 Para documentar a API, foi adotado o padrão internacional **OpenAPI 3.0.3** combinado à interface interativa **Swagger UI (`5.36.0`)**, modularizada em [`backend/src/presentation/openapi_spec.py`](../../backend/src/presentation/openapi_spec.py) e [`backend/src/presentation/openapi_aee.py`](../../backend/src/presentation/openapi_aee.py), servida ao vivo em `/docs` e `/apidocs/` (HTML) e `/openapi.json` e `/apispec_1.json` (JSON), com espelhos estáticos offline em [`docs/swagger.html`](../swagger.html) e `frontend/public/swagger.html`.
@@ -98,6 +148,68 @@ A documentação foi estruturada para facilitar a leitura e o teste imediato por
 - **Contratos explícitos e reutilizáveis (`components.schemas`):** os `50` schemas (incluindo `38/38` schemas de entrada com `additionalProperties: false`, `required`, `minLength`, `enum`, `EmergencyContactInput` e envelopes `ValidationError400`, `NotFoundError404`, `ConflictError409`, `PayloadTooLargeError413`) deixam explícito o contrato esperado pela API.
 - **Parâmetros de caminho e consulta validados:** todos os IDs em URL (`student_id`, `parent_id`, `classroom_id`, `employee_id`, `id`, etc.) estão declarados com `in: path`, `required: true`, `type: integer` e exemplos reais (`0` parâmetros faltantes).
 - **Testes interativos (`Try it out`):** cada operação traz exemplos de JSON e mapeamento completo dos códigos HTTP, permitindo testar ao vivo tanto em `/docs` quanto no **Modo Desenvolvedor** da interface web React.
+
+#### Evidências da Estrutura da Documentação
+
+Schema de entrada com campos obrigatórios, tipos, tamanho mínimo, exemplos e recusa de campos extras ([`openapi_spec.py`](../../backend/src/presentation/openapi_spec.py)):
+
+```python
+"StudentInput": {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["name", "registration", "email", "phone"],
+    "properties": {
+        "name": {"type": "string", "minLength": 3, "example": "Lucas Oliveira"},
+        "registration": {"type": "string", "minLength": 3, "example": "ALU-2026-000099"},
+        "email": {"type": "string", "minLength": 5, "example": "lucas.oliveira@escola.edu.br"},
+        "phone": {"type": "string", "minLength": 10, "example": "(88) 99123-4567"},
+        "active": {"type": "boolean", "default": True, "example": True},
+    },
+},
+```
+
+Parâmetro de caminho inteiro e obrigatório, reutilizado por todas as operações com ID, e os códigos de resposta documentados na exclusão:
+
+```python
+def _path_int_param(name: str, description: str, example: int = 1) -> Dict[str, Any]:
+    return {
+        "name": name,
+        "in": "path",
+        "required": True,
+        "description": description,
+        "schema": {"type": "integer", "minimum": 1, "example": example},
+    }
+
+# operação DELETE /api/students/{student_id}
+"delete": {
+    "tags": ["Estudantes"],
+    "summary": "Excluir Estudante",
+    "description": "Remove um estudante existente do SQLite pelo ID retornando 204 sem corpo.",
+    "parameters": [_path_int_param("student_id", "Identificador numérico do estudante")],
+    "responses": {
+        "204": {"description": "Estudante excluído com sucesso (sem corpo)"},
+        "400": _err_400_response("student_id", "O identificador 'student_id' deve ser um número inteiro positivo."),
+        "404": _err_404_response("Estudante não encontrado."),
+    },
+},
+```
+
+Esquema de segurança `BearerAuth`, que habilita o botão **Authorize** do Swagger UI:
+
+```python
+"securitySchemes": {
+    "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Token JWT retornado por POST /api/auth/login. Informe no cabeçalho Authorization: Bearer <token>.",
+    }
+},
+```
+
+![Swagger UI — operações agrupadas por tag: Módulo Responsável e Módulo Docente](evidencias/relatorio/relatorio-04-tags-modulos-responsavel-docente.png)
+
+![Swagger UI — rota protegida sem token: 401 com a orientação para obter o token e usar o Authorize](evidencias/relatorio/relatorio-05-401-orientacao-token.png)
 
 ### c) Organização do README e Componente Extensionista
 
@@ -115,19 +227,63 @@ O arquivo [`README.md`](README.md) (espelhado em [`docs/pi4-ep2/README.md`](READ
 8. **Arquitetura e Integração Contínua (Seção 5):** síntese das 4 camadas da Clean Architecture e dos jobs `backend-ci` e `frontend-ci` do GitHub Actions.
 9. **Equipe Discente e Divisão de Responsabilidades (Seção 6):** responsabilidades de cada integrante no EP2.
 
+![README no GitHub — Seção 1.4: cada requisito do EP2, como foi atendido e onde conferir](evidencias/github/github-04-readme-requisitos.png)
+
 #### Lógica Pedagógica Adotada
 
 A estrutura do `README.md` parte do entendimento funcional (o que a API resolve e onde consultá-la) para a prática imediata (exemplos `curl` prontos para copiar e testar), passando pela execução local reproduzível e culminando na conexão com o mundo real e arquitetura interna — reduzindo a barreira de entrada tanto para avaliadores quanto para novos colaboradores.
 
-#### Componente Extensionista — Seção `"Possíveis usos da nossa API"`
+Exemplo de requisição e resposta transcrito da Seção 2.2 do `README.md`:
 
-Na Seção 4 do [`README.md`](README.md), a equipe dedicou o título exato **`Possíveis usos da nossa API`** para conectar o projeto acadêmico a demandas concretas da sociedade e negócios locais:
+```bash
+# Esperado: 201 Created
+curl -i -X POST http://127.0.0.1:8000/api/students \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Lucas Oliveira",
+    "registration": "2026099",
+    "email": "lucas.oliveira@escola.edu.br",
+    "phone": "(88) 99123-4567"
+  }'
+```
 
-- **Escolas públicas de pequeno porte e creches comunitárias:** substituição de cadernetas físicas e planilhas fragmentadas com baixo requisito de hardware (apenas Python e SQLite).
-- **Cursos livres, escolas de idiomas e reforços escolares:** reaproveitamento das rotas de estudantes, turmas, notas ponderadas e chamadas por pequenos empreendedores educacionais.
-- **Projetos sociais, ONGs e contraturno:** monitoramento precoce de faltas para manutenção de bolsas e registro de ciência dos responsáveis via mural de avisos.
-- **Integração com chatbots (WhatsApp/Telegram) e portais:** envio automatizado de resumos de boletim e assiduidade para famílias com menor familiaridade digital.
-- **Redes de educação inclusiva, APAEs e Salas de Recursos Multifuncionais (Módulo AEE):** coordenação de escalas de intérpretes de Libras, pedidos de adaptação de materiais, emissão/exportação de PEIs e acompanhamento por deficiência com pictogramas acessíveis.
+Resposta (`201 Created`):
+
+```json
+{
+  "id": 13,
+  "student_id": 13,
+  "name": "Lucas Oliveira",
+  "registration": "2026099",
+  "email": "lucas.oliveira@escola.edu.br",
+  "phone": "(88) 99123-4567",
+  "active": true,
+  "disabilities": []
+}
+```
+
+#### Componente Extensionista: Possíveis usos da nossa API
+
+Conforme exigido pelas diretrizes do entregável, a seção do **Componente Extensionista** foi redigida em linguagem empática, fluida e acessível, inserida na Seção 4 do `README.md` oficial:
+
+> ### *4. Componente extensionista - Possíveis usos da nossa API*
+>
+> *(Texto transcrito da Seção 4 do README.md oficial)*
+>
+> Conexão do projeto acadêmico TrAcEs com demandas concretas da sociedade, instituições educacionais e empreendedores locais.
+>
+> Embora o **TrAcEs** tenha sido concebido inicialmente para aproximar famílias e escolas públicas da região do Cariri cearense, a estruturação do sistema como uma **API RESTful desacoplada, leve e documentada em OpenAPI 3.0.3** permite que o mesmo núcleo de serviços seja reaproveitado em diversos cenários reais fora da sala de aula:
+>
+> 1. **Escolas Públicas de Pequeno Porte e Creches Comunitárias:** Muitas unidades escolares municipais e rurais ainda dependem de cadernetas de papel ou planilhas isoladas em um único computador. Por exigir apenas Python e SQLite 3 (sem custos de licença ou servidores complexos), a API pode rodar em um computador modesto da secretaria, permitindo que múltiplos professores lancem notas e frequência e que as famílias consultem o boletim por celular na rede local ou internet.
+>
+> 2. **Cursos Livres, Escolas de Idiomas e Reforços Escolares (Negócios Locais):** Um pequeno empreendedor que gerencia um curso de reforço escolar, preparatório para o ENEM ou escola de música/informática pode consumir diretamente as rotas `/api/students`, `/api/classrooms`, `/api/teacher/grades/bulk` e `/api/teacher/attendance/bulk` para criar seu próprio aplicativo móvel, painel web ou bot de atendimento, sem precisar desenvolver do zero as regras de média ponderada e controle de faltas.
+>
+> 3. **Projetos Sociais, ONGs e Contraturno Esportivo/Cultural:** Associações comunitárias que oferecem oficinas gratuitas para crianças e adolescentes precisam comprovar assiduidade para manter bolsas, cestas básicas ou convênios públicos. A rota `/api/students/{id}/attendance` e o módulo de comunicados (`/api/teacher/announcements` e `/api/parent/announcements/{id}/read`) ajudam coordenadores a identificar faltas recorrentes precocemente e registrar a ciência dos responsáveis.
+>
+> 4. **Integração com Chatbots de WhatsApp / Telegram e Portais Existentes:** Como toda a comunicação trafega em JSON padronizado sobre HTTP, uma escola que já possui um site institucional ou um serviço de mensagens pode conectar um bot ao endpoint `/api/students/{id}/report-card` e `/api/parent/dependents` para enviar automaticamente resumos semanais de faltas e notas aos pais que possuem baixa familiaridade com sistemas web tradicionais.
+>
+> 5. **Redes de Educação Inclusiva, APAEs e Salas de Recursos Multifuncionais (Módulo AEE):** Instituições especializadas e secretarias municipais podem utilizar diretamente os endpoints `/api/aee/*` para coordenar escalas de intérpretes de Libras, transcritores e ledores, gerenciar pedidos de adaptação de provas e materiais didáticos (`/api/aee/documents`), emitir e exportar PEIs e Relatórios Anuais alinhados à Política Nacional de Educação Especial (`/api/aee/pei/{id}/export`) e acompanhar indicadores quantitativos por tipo de deficiência via `/api/aee/reports/attendances`, garantindo identificação visual acessível (pictogramas internacionais + texto alternativo `WCAG 2.1 AA`).
 
 ---
 
@@ -260,7 +416,7 @@ npm run build
 
 ![GitHub Actions — jobs backend-ci e frontend-ci aprovados, com os artefatos dos testes](evidencias/github/github-03-execucao-ci.png)
 
-### Matriz Integral de Evidências Capturadas (`37` capturas da reauditoria final e `3` do GitHub em `docs/pi4-ep2/evidencias/`)
+### Matriz Integral de Evidências Capturadas (`37` capturas da reauditoria final e `4` do GitHub em `docs/pi4-ep2/evidencias/`)
 
 | Evidência | Escopo Demonstrado | Arquivo |
 | :--- | :--- | :--- |
@@ -304,6 +460,9 @@ npm run build
 | GitHub — Commits | Histórico da `main` com autoria individual e coautoria nos commits compartilhados | [`github-01-commits.png`](evidencias/github/github-01-commits.png) |
 | GitHub — Actions | Execuções do workflow `CI - TrAcEs` aprovadas a cada *push* | [`github-02-actions.png`](evidencias/github/github-02-actions.png) |
 | GitHub — Execução do CI | Jobs `backend-ci` e `frontend-ci` aprovados e artefatos `pytest-results-report` e `vitest-results-report` | [`github-03-execucao-ci.png`](evidencias/github/github-03-execucao-ci.png) |
+| GitHub — README, Seção 1.4 | Tabela com cada requisito do EP2, como foi atendido e onde conferir | [`github-04-readme-requisitos.png`](evidencias/github/github-04-readme-requisitos.png) |
+
+As figuras das Seções 1 a) e 1 b) são recortes das capturas da Swagger UI listadas acima, guardados em [`docs/pi4-ep2/evidencias/relatorio/`](evidencias/relatorio).
 
 ### Galeria de Evidências Visuais
 
