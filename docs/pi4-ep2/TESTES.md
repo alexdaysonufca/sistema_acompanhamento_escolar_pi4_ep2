@@ -5,7 +5,7 @@
 Este documento registra como a API do **TrAcEs — Trilha de Acompanhamento Estudantil** foi testada na versão final (reauditoria final). Está dividido em duas partes independentes:
 
 - **Roteiro manual pela Swagger UI (Seção 2):** 51 passos numerados, na ordem, com o JSON enviado, o resultado esperado e o observado. Qualquer pessoa pode repeti-lo em `http://127.0.0.1:8000/docs` logo após instalar o projeto.
-- **Suítes automatizadas (Seção 3):** Pytest (backend), Vitest (frontend), scripts da reauditoria e CI.
+- **Suítes automatizadas (Seção 3):** Pytest (backend), Vitest (frontend), reauditoria final e CI.
 
 ---
 
@@ -1902,11 +1902,11 @@ Executadas na reauditoria final: **`215` testes Pytest** e **`55` testes Vitest*
 | [`reaud_etapa8_a11y.test.tsx`](../../frontend/src/features/__tests__/reaud_etapa8_a11y.test.tsx) | `6` | Foco preso nos diálogos, preferências lembradas, setas nas abas e validação dos formulários do AEE |
 | [`reaud_etapa9_final.test.tsx`](../../frontend/src/features/__tests__/reaud_etapa9_final.test.tsx) | `2` | Título visível depois da troca de tela no celular (foco sem rolagem, rolagem abaixo do cabeçalho fixo) |
 
-### 3.3 Scripts da reauditoria e CI
+### 3.3 Reauditoria final e CI
 
-- **Reauditoria final:** a bateria da auditoria UX/QA (mantida localmente pela equipe, fora deste repositório) reexecuta, numa instalação nova, todos os scripts da auditoria UX/QA. São eles a API por perfil (`re_etapa1`–`re_etapa4`, varredura de contrato da OpenAPI) e o Chrome (81 telas dos 7 perfis em 1366, 768 e 375 px, mais as verificações das Etapas 2 a 8 do plano de correções). Resultado: `0` divergências, `0` requisições recusadas e `0` erros no console.
+- **Reauditoria final:** numa instalação nova, a API foi verificada por perfil (permissões e contrato da OpenAPI) e as 81 telas dos 7 perfis foram percorridas no Chrome, em 1366, 768 e 375 px. Resultado: `0` divergências, `0` requisições recusadas e `0` erros no console.
 - **CI local:** `python scripts/ci_local.py` executa compilação, Pytest, verificação de tipos, Vitest, *build* do frontend, sincronia das cópias da documentação, verificação de links e `markdownlint` (8 etapas).
-- **CI no GitHub:** [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), com os mesmos passos.
+- **CI no GitHub:** [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), com os mesmos passos, aprovado a cada *push* (`backend-ci` e `frontend-ci`; capturas na Seção 4.4).
 
 ---
 
@@ -1991,3 +1991,11 @@ Executadas na reauditoria final: **`215` testes Pytest** e **`55` testes Vitest*
 ![Código-fonte — auth_service.py: PBKDF2 e JWT HS256](evidencias/reauditoria-final/codigo-06-autenticacao-jwt.png)
 
 ![Terminal — python scripts/ci_local.py (saída real, trecho): 8 etapas aprovadas](evidencias/reauditoria-final/ci-local-terminal.png)
+
+### 4.4 Publicação no GitHub
+
+![GitHub — histórico de commits com autoria e coautoria](evidencias/github/github-01-commits.png)
+
+![GitHub Actions — execuções do workflow CI - TrAcEs aprovadas](evidencias/github/github-02-actions.png)
+
+![GitHub Actions — jobs backend-ci e frontend-ci aprovados, com os artefatos dos testes](evidencias/github/github-03-execucao-ci.png)

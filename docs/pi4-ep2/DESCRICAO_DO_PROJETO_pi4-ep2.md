@@ -26,7 +26,7 @@ c:\pi4-ep2/
 ├── .markdownlint.json                      # Regras de qualidade Markdown (0 alertas)
 ├── pytest.ini                              # Resolução universal pythonpath = backend
 ├── README.md                               # Guia oficial da API RESTful e Componente Extensionista
-├── TESTES.md                               # Registro de testes HTTP, Pytest, Vitest e 37 capturas
+├── TESTES.md                               # Registro de testes HTTP, Pytest, Vitest e 40 capturas
 ├── scripts/
 │   └── ci_local.py                         # Executor determinístico local de toda a esteira CI
 ├── backend/
