@@ -206,13 +206,14 @@ O desenvolvimento da API RESTful completa, validação de dados, persistência S
 
 #### Uso do GitHub, Estratégia de Versionamento e Governança de CI
 
-- **Fluxo de Trabalho e Proteção de Branches:** desenvolvimento incremental em ambiente local com validação obrigatória pelo orquestrador `scripts/ci_local.py` antes da sincronização em branch protegida e emissão de tag de entrega no GitHub.
+- **Fluxo de Trabalho e Validação Contínua:** desenvolvimento incremental em ambiente local, com validação obrigatória pelo orquestrador `scripts/ci_local.py` antes de cada envio ao GitHub, onde o GitHub Actions repete a validação (`backend-ci` e `frontend-ci`) a cada *push*.
 - **Commits Semânticos Padronizados (Conventional Commits):**
-  - `feat`: implementação de novos recursos REST, Secretaria, Recursos Humanos, AEE e acessibilidade.
-  - `fix`: correções de segurança, SQLite WAL, validação e usabilidade identificadas em auditoria.
-  - `test`: ampliação das suítes Pytest (`215` testes) e Vitest (`55` testes).
-  - `docs`: atualização de `README.md`, `TESTES.md`, `docs/swagger.html` e deste relatório.
-  - `ci` / `refactor`: manutenção do pipeline `.github/workflows/ci.yml` e organização modular do código.
+  - `feat`: recursos da API RESTful, Secretaria, Recursos Humanos, AEE e acessibilidade.
+  - `test`: suítes Pytest (`215` testes) e Vitest (`55` testes).
+  - `docs`: `README.md`, `TESTES.md`, especificação OpenAPI / Swagger UI, evidências e este relatório.
+  - `ci`: pipeline `.github/workflows/ci.yml` e orquestrador `scripts/ci_local.py`.
+  - `build` / `chore`: configuração do frontend e estrutura do repositório.
+- **Autoria e Coautoria:** cada commit registra como autor o integrante que desenvolveu a parte correspondente; os commits compartilhados levam coautoria (`Co-authored-by`), exibida no GitHub com os dois integrantes.
 - **Rastreabilidade Histórica dos Entregáveis:** documentação de cada ciclo preservada em `docs/pi4-ep1/` e `docs/pi4-ep2/`, com banco local (`*.db`) excluído no `.gitignore` e arquivos internos de planejamento mantidos fora do versionamento via `.git/info/exclude`.
 
 ---
@@ -246,7 +247,13 @@ npm run build
 
 - Especificação ao vivo em `/docs`, `/apidocs/`, `/openapi.json` e `/apispec_1.json` (e offline em [`docs/swagger.html`](../swagger.html)) cobrindo **`86` caminhos, `150` operações, `50` schemas e `12` tags**.
 - Roteiro manual de `51` passos executado pela Swagger UI, com payloads JSON, status esperado e observado, em [`TESTES.md`](TESTES.md) (espelhado em [`docs/pi4-ep2/TESTES.md`](TESTES.md)); o teste `test_reaud_testes_md.py` reexecuta cada passo a cada execução do Pytest.
-- Espaço reservado para prints finais da aba *Commits* / *Actions* no GitHub após publicação do EP2: `[Inserir prints finais da aba Commits / Actions EP2]`.
+- Publicação no GitHub: histórico de commits com autoria individual e coautoria nos commits compartilhados, e execuções do GitHub Actions aprovadas (`backend-ci` e `frontend-ci`), com os artefatos `pytest-results-report` e `vitest-results-report` (capturas em [`docs/pi4-ep2/evidencias/github/`](evidencias/github)).
+
+![GitHub — histórico de commits com autoria e coautoria](evidencias/github/github-01-commits.png)
+
+![GitHub Actions — execuções do workflow CI - TrAcEs aprovadas](evidencias/github/github-02-actions.png)
+
+![GitHub Actions — jobs backend-ci e frontend-ci aprovados, com os artefatos dos testes](evidencias/github/github-03-execucao-ci.png)
 
 ### Matriz Integral de Evidências Capturadas (`37` capturas da reauditoria final em `docs/pi4-ep2/evidencias/`)
 
@@ -357,7 +364,7 @@ Em consonância com as diretrizes de integridade acadêmica da Universidade Fede
 
 - [x] **Revisão de Conceitos e Artefatos:** Lemos o nosso trabalho final e garantimos que os conceitos técnicos, diagramas e metodologias de Análise e Desenvolvimento de Sistemas exigidos para este Entregável Parcial 2 (EP2) — incluindo API RESTful (`GET`, `POST`, `PUT`, `DELETE` e códigos `200`/`201`/`204`/`400`/`404`/`409`), POO em Python, Clean Architecture (4 camadas), modelagem relacional SQLite 3, OpenAPI 3.0.3 / Swagger UI e acessibilidade/usabilidade — foram aplicados corretamente e fazem sentido para o cenário do projeto TrAcEs.
 - [x] **Reflexão Prática:** Como equipe, conseguimos compreender de que forma a solução proposta e os requisitos levantados nesta fase do Projeto Integrado IV geram valor ou resolvem o problema real proposto no desafio, inclusive sob a perspectiva extensionista? Sim — a API RESTful desacoplada do TrAcEs reduz a fragmentação de dados escolares e apoia a prevenção à evasão, além de poder ser reutilizada em escolas públicas, cursos livres, ONGs e redes de educação inclusiva (conforme a seção *"Possíveis usos da nossa API"*).
-- [x] **Completude:** Verificamos o roteiro original do projeto e confirmamos que todas as perguntas e requisitos do EP2 foram respondidos na íntegra com a devida profundidade *(restando apenas preencher os links externos do vídeo no Google Drive e do repositório pós-push no GitHub)*.
+- [x] **Completude:** Verificamos o roteiro original do projeto e confirmamos que todas as perguntas e requisitos do EP2 foram respondidos na íntegra com a devida profundidade *(restando apenas preencher o link do vídeo no Google Drive)*.
 - [x] **Transparência e Equidade:** As evidências de contribuição coletivas e individuais (fotos, atas, commits) anexadas no item 5 refletem de forma honesta, justa e transparente a dedicação de cada membro da equipe (Antonio Alex Dayson Tomaz e Maria Alexsandra Tomaz).
 - [x] **Uso Crítico de Ferramentas (IA):** Revisamos as respostas do item 6 e garantimos transparência no uso de IAs Generativas, documentando adequadamente os prompts, as avaliações críticas e, obrigatoriamente, evidenciando pelo menos uma situação em que a resposta da IA precisou ser corrigida ou rejeitada.
 - [x] **Qualidade e Profissionalismo:** O documento passou por uma revisão final de formatação, clareza e ortografia (incluindo conformidade com o `markdownlint`), apresentando uma linguagem técnica e profissional condizente com a área de Tecnologia e Desenvolvimento de Software.

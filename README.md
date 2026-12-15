@@ -803,7 +803,7 @@ Embora o **TrAcEs** tenha sido concebido inicialmente para aproximar famílias e
 └── docs/
     ├── swagger.html                        # Espelho estático offline da documentação OpenAPI 3.0.3
     ├── assets/                             # Acervo das entregas anteriores: wireframes, protótipos, diagramas e prints do CI do EP1
-    ├── pi4-ep2/                            # Documentação do EP2 e evidencias/ (todas as capturas desta entrega: registro do EP2, roteiro na Swagger UI e reauditoria final)
+    ├── pi4-ep2/                            # Documentação do EP2 e evidencias/ (todas as capturas desta entrega: registro do EP2, roteiro na Swagger UI, reauditoria final e GitHub)
     ├── pi4-ep1/                            # Histórico consolidado da entrega PI4-EP1
     └── pi2-ep2 .. pi3-ep3/                 # Histórico evolutivo do TrAcEs nos PIs anteriores
 ```
