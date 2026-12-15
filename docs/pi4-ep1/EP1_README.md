@@ -426,7 +426,6 @@ pi_4_ep_1/
 ├── .gitignore                         # Regras de exclusão (.venv, node_modules, reports/, *.db)
 ├── .markdownlint.json                 # Regras de lint dos documentos Markdown
 ├── pytest.ini                         # Configuração unificada do Pytest com pythonpath=backend
-├── PLANO_DE_ACAO_PI4_EP1.md           # Plano de ação refinado, cronograma, riscos e checklist
 ├── RELATORIO_FINAL_PI4_EP1.md         # Relatório técnico final de atendimento aos requisitos
 ├── README.md                          # Documentação oficial do projeto e componente extensionista
 │
@@ -434,9 +433,7 @@ pi_4_ep_1/
 │   └── ci_local.py                    # Executa compileall + pytest + typecheck + build
 │
 ├── docs/                              # Histórico de entregáveis e documentação técnica oficial
-│   ├── PLANO_DE_ACAO_PI4_EP1.md       # Espelho versionado do plano de ação (mantido idêntico à raiz)
 │   ├── RELATORIO_FINAL_PI4_EP1.md     # Espelho versionado do relatório final (idêntico à raiz)
-│   ├── GUIA_COMMITS_AUTORIA.md        # Passo a passo de commits, autoria e publicação no GitHub
 │   ├── swagger.html                   # Interface estática da documentação OpenAPI
 │   ├── assets/                        # Diagramas, wireframes e protótipos de alta fidelidade
 │   │   └── ci/                        # Evidências do pipeline, artefatos e badge
@@ -617,7 +614,7 @@ O desenvolvimento do processo de Integração Contínua (CI) com GitHub Actions 
 
 A divisão acima está registrada no histórico do Git em **cinco commits**: um **upload geral compartilhado** (estrutura, documentação histórica e assets), assinado pelos dois, e quatro commits individuais por área (UI/UX, CI/backend, README e relatório/plano), com autor definido pelo e-mail verificado nas contas GitHub. O `push` pode ser feito por qualquer integrante sem alterar a autoria registrada. Detalhes na Seção 1.6 do `RELATORIO_FINAL_PI4_EP1.md` (entregue no PI4-EP1, fora deste repositório).
 
-O passo a passo completo (identidades, comandos, verificação, publicação e correção de autoria) está em `GUIA_COMMITS_AUTORIA.md` (entregue no PI4-EP1, fora deste repositório). A mesma divisão consta na Seção 1.6 do `RELATORIO_FINAL_PI4_EP1.md` (entregue no PI4-EP1, fora deste repositório).
+A mesma divisão consta na Seção 1.6 do `RELATORIO_FINAL_PI4_EP1.md` (entregue no PI4-EP1, fora deste repositório).
 
 ---
 
