@@ -7,7 +7,7 @@
   - Antonio Alex Dayson Tomaz (`2023009790`)
   - Maria Alexsandra Tomaz (`2023018799`)
 - **Data:** 14/12/2026
-- **Status da Entrega:** Homologado (`86` rotas / `150` operações OpenAPI `3.0.3` · `41` tabelas SQLite `WAL` · `JWT HS256` / RBAC `7` perfis · `215` Pytest + `55` Vitest = `270` testes aprovados · `73` evidências reais)
+- **Status da Entrega:** Homologado (`86` rotas / `150` operações OpenAPI `3.0.3` · `41` tabelas SQLite `WAL` · `JWT HS256` / RBAC `7` perfis · `215` Pytest + `55` Vitest = `270` testes aprovados · `76` evidências reais)
 
 ---
 
@@ -55,7 +55,7 @@ No **EP2**, a plataforma consolidou uma **API RESTful completa** (`GET`, `POST`,
 - **Swagger UI:** <http://127.0.0.1:8000/docs> *(alias: `/apidocs/`)*
 - **OpenAPI JSON:** <http://127.0.0.1:8000/openapi.json> *(alias: `/apispec_1.json`)*
 - **Espelho Offline:** `docs/swagger.html` e `frontend/public/swagger.html`
-- **Contratos de Entrada:** `29/29` schemas com `additionalProperties: false`.
+- **Contratos de Entrada:** `38/38` schemas de entrada com `additionalProperties: false`.
 
 | # | Tag OpenAPI `3.0.3` | Rotas / Recursos Principais |
 | :---: | :--- | :--- |
