@@ -242,27 +242,30 @@ Em agendamentos, mensagens e documentos do AEE, o autor (`requester_role`/`sende
 - **Corpo acima de 8 MB:** `413` com mensagem em JSON (também sem token: o servidor lê o corpo antes de responder). Corpo que não é `application/json`: `415`.
 - **Swagger:** toda operação tem `operationId`, e os exemplos de corpo funcionam sem edição numa instalação nova.
 
-### 1.4 Requisitos Atendidos com Adaptação (Flask, `uv` e Flasgger)
+### 1.4 Requisitos do EP2 e Como Foram Atendidos
 
-O roteiro de API da disciplina foi escrito para uma API nova em Flask. O TrAcEs já tinha, desde o EP1, um backend em Python com Clean Architecture (4 camadas), pipeline de CI e frontend integrado. A equipe optou por **atender aos mesmos contratos sem reescrever o backend em Flask**. A tabela mostra, item a item, o que foi pedido e como foi atendido:
+| Requisito do EP2 | Como foi atendido no TrAcEs | Onde verificar | Situação |
+| :--- | :--- | :--- | :--- |
+| API RESTful com todas as rotas do projeto funcionais | `86` caminhos (`150` operações) com `GET`, `POST`, `PUT` e `DELETE` cobrindo estudantes, responsáveis, turmas, docentes, Secretaria, Recursos Humanos e AEE, com persistência em SQLite e autenticação JWT para os 7 perfis | [Seção 1.2](#12-mapa-completo-de-endpoints-86-caminhos--150-operações) e [Seção 2](#2-exemplos-de-requisição-e-resposta-da-api) | Atendido |
+| Documentação de toda a API (rotas, recursos etc.) | Especificação **OpenAPI 3.0.3** exibida no Swagger UI ao vivo (`/docs` e `/apidocs/`), em JSON (`/openapi.json` e `/apispec_1.json`) e em versão offline ([`docs/swagger.html`](../swagger.html)). Cada operação tem descrição, *tag*, parâmetros de caminho `integer` obrigatórios, corpo com tipos, campos obrigatórios e exemplos, e códigos de resposta (`200`, `201`, `204`, `400`, `401`, `403`, `404`, `409`, `413` e `415`) | [Seção 1.1](#11-links-da-documentação-da-api) | Atendido |
+| README com instruções claras de como testar a API, exemplos de requisição e resposta, link para a documentação e instruções para executá-la localmente | Links da documentação, exemplos `curl` com o JSON enviado e a resposta esperada, execução local do backend e do frontend e as formas de teste (Pytest, Vitest, CI local e Swagger UI) | [Seções 1.1](#11-links-da-documentação-da-api), [2](#2-exemplos-de-requisição-e-resposta-da-api) e [3](#3-como-executar-localmente-e-testar-a-api) | Atendido |
+| [Componente Extensionista] Seção *"Possíveis usos da nossa API"* | Cinco cenários reais: escolas públicas de pequeno porte, cursos livres, projetos sociais, integração com chatbots e redes de educação inclusiva | [Seção 4](#4-possíveis-usos-da-nossa-api) | Atendido |
+| Uso adequado dos métodos HTTP (critério de avaliação) | `GET` consulta (`200`), `POST` cadastra (`201`), `PUT` atualiza preservando o `id` (`200`) e `DELETE` exclui com `204` sem corpo; `400` com erros por campo e `404` com a mesma mensagem em consulta, atualização e exclusão | [Seção 2.6](#26-tratamento-padronizado-de-erros-400-bad-request-e-404-not-found) | Atendido |
 
-| Requisito do roteiro | Como foi atendido no TrAcEs | Situação |
+### 1.5 Decisões Técnicas da Equipe
+
+Além dos requisitos, a equipe tomou as decisões técnicas abaixo para dar continuidade à arquitetura construída desde o EP1 (Clean Architecture em 4 camadas, pipeline de CI e frontend integrado):
+
+| Tema | Decisão adotada | Motivo |
 | :--- | :--- | :--- |
-| API em Python com **Flask** | Servidor HTTP da biblioteca padrão (`http.server.ThreadingHTTPServer`) com roteamento próprio em [`server.py`](../../backend/src/presentation/server.py) e controladores separados por módulo | Adaptado |
-| Ambiente e dependências com **`uv`** (`pyproject.toml` e `uv.lock`) | Ambiente virtual `.venv` e `pip install -r backend/requirements.txt`; a execução da API não tem dependências externas (só os testes usam Pytest). Não há arquivo de *lock* de versões | Adaptado |
-| Documentação com **Flasgger** (Swagger 2.0) | Especificação **OpenAPI 3.0.3** (sucessora do Swagger 2.0) escrita em [`openapi_spec.py`](../../backend/src/presentation/openapi_spec.py) e [`openapi_aee.py`](../../backend/src/presentation/openapi_aee.py), exibida pelo Swagger UI | Adaptado |
-| Documentação em `/apidocs/` e especificação em `/apispec_1.json` | Os dois endereços respondem exatamente como pedido (além de `/docs` e `/openapi.json`) | Atendido |
-| `GET /` com `200` e JSON (`Content-Type: application/json`) | [Seção 2.1](#21-verificar-funcionamento-inicial-get-) | Atendido |
-| Cada operação com descrição, *tag*, parâmetro de caminho inteiro obrigatório, corpo com tipos, obrigatórios e exemplos, e códigos de resposta | 150 operações com resumo, *tag* e `operationId`; parâmetros de caminho `integer` obrigatórios; respostas `400`, `401`, `403`, `404`, `409`, `413` e `415` documentadas | Atendido |
-| Esquemas com `required`, `minLength`, `enum` e `additionalProperties: false` | Aplicado aos esquemas de entrada (`38/38` com `additionalProperties: false`). Nos esquemas de atualização parcial (`PUT`), nenhum campo é obrigatório, e a descrição explica o motivo (a OpenAPI 3.0.3 não aceita `required` vazio) | Atendido |
-| Persistência em **SQLite** com SQL parametrizado (`?`), `schema.sql` e inicialização que não apaga dados | [`schema.sql`](../../backend/src/infrastructure/schema.sql) (41 tabelas), consultas com `?` e `ensure_database_initialized()`, que só cria o banco quando ele não existe | Atendido |
-| Pasta `instance/` (banco local) no `.gitignore` | O banco fica em `backend/src/infrastructure/school.db`; o padrão `*.db` do [`.gitignore`](../../.gitignore) cumpre o mesmo papel | Adaptado |
-| Módulo de validação reutilizado pelas rotas (`validacao.py`) | [`validators.py`](../../backend/src/presentation/validators.py): obrigatórios, nulos, tipos, vazios e campos extras, com `400` e erros por campo | Atendido |
-| `400` com mensagem geral e erros por campo; `404` igual em consulta, atualização e exclusão; `201`, `200` e `204` sem corpo | [Seção 2.6](#26-tratamento-padronizado-de-erros-400-bad-request-e-404-not-found) | Atendido |
-| Entidade de exemplo "chamados" (`id`, `titulo`, `descricao`, `solicitante`, `prioridade`, `status`) | As mesmas regras foram aplicadas às entidades do TrAcEs (estudantes, responsáveis, turmas, Secretaria, RH e AEE); a atividade de "chamados" não faz parte deste repositório | Adaptado |
-| `TESTES.md` com operação, resultado esperado, observado, sucesso ou falha, JSON enviado e capturas | [`TESTES.md`](TESTES.md) | Atendido |
+| Servidor HTTP | Biblioteca padrão do Python (`http.server.ThreadingHTTPServer`), com roteamento próprio em [`server.py`](../../backend/src/presentation/server.py) e controladores separados por módulo, sem framework web externo | Preserva a arquitetura em camadas e os testes do EP1 e mantém a API sem dependências de execução |
+| Ambiente e dependências | Ambiente virtual `.venv` e `pip install -r backend/requirements.txt`; só os testes usam bibliotecas externas (Pytest) | A API roda com qualquer Python `3.10+`, sem instalar pacotes |
+| Documentação | Especificação **OpenAPI 3.0.3** escrita em [`openapi_spec.py`](../../backend/src/presentation/openapi_spec.py) e [`openapi_aee.py`](../../backend/src/presentation/openapi_aee.py), exibida pelo Swagger UI `5.36.0`, também nos endereços `/apidocs/` e `/apispec_1.json`, usados por ferramentas Swagger | Esquemas de entrada com `required`, `minLength`, `enum` e `additionalProperties: false` (`38/38`); nos esquemas de atualização parcial (`PUT`), nenhum campo é obrigatório, e a descrição explica o motivo (a OpenAPI 3.0.3 não aceita `required` vazio) |
+| Persistência | SQLite em modo `WAL`, [`schema.sql`](../../backend/src/infrastructure/schema.sql) com 41 tabelas, SQL parametrizado (`?`) e `ensure_database_initialized()`, que só cria o banco quando ele não existe. O arquivo fica em `backend/src/infrastructure/school.db`, fora do versionamento pelo padrão `*.db` do [`.gitignore`](../../.gitignore) | Os dados cadastrados permanecem entre reinicializações do servidor |
+| Validação e respostas | [`validators.py`](../../backend/src/presentation/validators.py) reutilizado pelas rotas: campos obrigatórios, nulos, tipos, textos vazios e campos não permitidos, com `400`, mensagem geral e erros por campo; operação recusada não grava nada | Contrato previsível para quem consome a API |
+| Registro de testes | [`TESTES.md`](TESTES.md) com o roteiro manual de 51 passos pela Swagger UI (operação, JSON enviado, resultado esperado, status observado, sucesso ou falha e capturas) e as suítes automatizadas | Cada comportamento da API pode ser conferido e repetido |
 
-**Justificativa da adaptação:** reescrever o backend em Flask descartaria a arquitetura em camadas e os testes construídos no EP1, mudaria o pipeline de CI e acrescentaria dependências de execução, sem ganho funcional para os contratos exigidos — que são verificáveis nos mesmos endereços (`/apidocs/`, `/apispec_1.json`) e nos mesmos códigos HTTP. O Relatório Final detalha essa decisão (Seções 1.1 e 6.2).
+O Relatório Final detalha a decisão sobre o servidor HTTP na Seção 6.2.
 
 ## 2. Exemplos de Requisição e Resposta da API
 
