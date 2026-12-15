@@ -462,7 +462,7 @@ npm run build
 | GitHub — Execução do CI | Jobs `backend-ci` e `frontend-ci` aprovados e artefatos `pytest-results-report` e `vitest-results-report` | [`github-03-execucao-ci.png`](evidencias/github/github-03-execucao-ci.png) |
 | GitHub — README, Seção 1.4 | Tabela com cada requisito do EP2, como foi atendido e onde conferir | [`github-04-readme-requisitos.png`](evidencias/github/github-04-readme-requisitos.png) |
 
-As figuras das Seções 1 a) e 1 b) são recortes das capturas da Swagger UI listadas acima, guardados em [`docs/pi4-ep2/evidencias/relatorio/`](evidencias/relatorio).
+As figuras das Seções 1 a) e 1 b) e três figuras da galeria abaixo (login, cadastro de estudante e ficha da Secretaria) são recortes das capturas da Swagger UI listadas acima, com o comando, a URL, o status e o corpo da resposta, guardados em [`docs/pi4-ep2/evidencias/relatorio/`](evidencias/relatorio).
 
 ### Galeria de Evidências Visuais
 
@@ -470,13 +470,13 @@ As figuras das Seções 1 a) e 1 b) são recortes das capturas da Swagger UI lis
 
 ![Swagger UI — Schemas com campos obrigatórios](evidencias/reauditoria-final/swagger-08-schemas.png)
 
-![Swagger UI — Login com a conta DEV e token para o Authorize](evidencias/roteiro-swagger/passo-04.png)
+![Swagger UI — Login com a conta DEV e token para o Authorize](evidencias/relatorio/relatorio-06-login-conta-dev.png)
 
-![Swagger UI — Cadastro de estudante 201 Created](evidencias/roteiro-swagger/passo-06.png)
+![Swagger UI — Cadastro de estudante 201 Created](evidencias/relatorio/relatorio-07-cadastro-estudante-201.png)
 
 ![Swagger UI — Exclusão 204 No Content](evidencias/roteiro-swagger/passo-09.png)
 
-![Swagger UI — Ficha da Secretaria 201 com matrícula ALU-](evidencias/roteiro-swagger/passo-30.png)
+![Swagger UI — Ficha da Secretaria 201 com matrícula ALU-](evidencias/relatorio/relatorio-08-ficha-secretaria-alu.png)
 
 ![Frontend — Família, Início (1366 px)](evidencias/reauditoria-final/R_responsavel_inicio_1366.png)
 
