@@ -7,7 +7,7 @@
   - Antonio Alex Dayson Tomaz (`2023009790`)
   - Maria Alexsandra Tomaz (`2023018799`)
 - **Data:** 14/12/2026
-- **Status da Entrega:** Homologado (`86` rotas / `150` operações OpenAPI `3.0.3` · `41` tabelas SQLite `WAL` · `JWT HS256` / RBAC `7` perfis · `215` Pytest + `55` Vitest = `270` testes aprovados · `76` evidências reais)
+- **Status da Entrega:** Homologado (`86` rotas / `150` operações OpenAPI `3.0.3` · `41` tabelas SQLite `WAL` · `JWT HS256` / RBAC `7` perfis · `215` Pytest + `55` Vitest = `270` testes aprovados · `82` evidências reais)
 
 ---
 
