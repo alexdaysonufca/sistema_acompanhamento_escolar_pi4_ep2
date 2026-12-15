@@ -106,10 +106,14 @@ A documentação foi estruturada para facilitar a leitura e o teste imediato por
 O arquivo [`README.md`](README.md) (espelhado em [`docs/pi4-ep2/README.md`](README.md)) foi estruturado em ordem progressiva:
 
 1. **Identificação, Status e Links da Documentação (Seção 1.1):** resumo executivo, badges de tecnologia e links diretos para `/docs`, `/apidocs/`, `/openapi.json`, `docs/swagger.html` e `TESTES.md`.
-2. **Mapa Completo de Endpoints (Seção 1.2):** tabelas agrupadas por domínio listando método HTTP, rota, finalidade e códigos de retorno (`200` a `503`).
-3. **Exemplos Práticos de Requisição e Resposta (Seção 2):** comandos `curl` copiáveis com payloads JSON enviados e respostas observadas (`200`, `201`, `204` sem corpo, `400` detalhado e `404` consistente).
-4. **Guia Reproduzível de Execução Local e Testes (Seção 3):** pré-requisitos, inicialização do backend (`python backend/main.py`) e frontend (`npm ci` + `npm run dev`), execução dos `215` testes Pytest, `55` testes Vitest, orquestrador `scripts/ci_local.py` e roteiro de testes pela Swagger UI.
-5. **Arquitetura e Integração Contínua (Seção 5):** síntese das 4 camadas da Clean Architecture e dos jobs `backend-ci` e `frontend-ci` do GitHub Actions.
+2. **Como Avaliar a API em 5 Passos (início do README):** iniciar a API, abrir o Swagger UI, obter o token, autorizar e testar qualquer rota.
+3. **Mapa Completo de Endpoints (Seção 1.2):** tabelas agrupadas por domínio listando método HTTP, rota, finalidade e códigos de retorno (`200` a `503`).
+4. **Perfis e Permissões de Acesso (Seção 1.3):** o que cada um dos `7` perfis pode consultar ou alterar, com o controle por perfil e por vínculo.
+5. **Requisitos do EP2 e Decisões Técnicas da Equipe (Seções 1.4 e 1.5):** cada requisito do EP2 com a forma como foi atendido e onde conferir, seguido das escolhas técnicas da equipe e de seus motivos.
+6. **Exemplos Práticos de Requisição e Resposta (Seção 2):** comandos `curl` copiáveis com payloads JSON enviados e respostas observadas (`200`, `201`, `204` sem corpo, `400` detalhado e `404` consistente).
+7. **Guia Reproduzível de Execução Local e Testes (Seção 3):** pré-requisitos, inicialização do backend (`python backend/main.py`) e frontend (`npm ci` + `npm run dev`), execução dos `215` testes Pytest, `55` testes Vitest, orquestrador `scripts/ci_local.py` e roteiro de testes pela Swagger UI.
+8. **Arquitetura e Integração Contínua (Seção 5):** síntese das 4 camadas da Clean Architecture e dos jobs `backend-ci` e `frontend-ci` do GitHub Actions.
+9. **Equipe Discente e Divisão de Responsabilidades (Seção 6):** responsabilidades de cada integrante no EP2.
 
 #### Lógica Pedagógica Adotada
 
