@@ -1,5 +1,5 @@
 """
-Testes de regressão da Etapa 2 (PLANO_DE_ACAO_CORRECOES_UX_QA.md).
+Testes de regressão da Etapa 2 do plano de correções de UX/QA.
 Cobre BE-03, BE-15, BE-17, BE-18, BE-19, BE-20, BE-21, BE-23, BE-24, BE-25,
 BE-26, BE-27, BE-28, BE-29 e novas rotas de horários/chamada/notas consolidadas (FE-16/FE-20).
 """

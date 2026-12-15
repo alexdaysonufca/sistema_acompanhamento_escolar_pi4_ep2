@@ -1,5 +1,5 @@
 """
-Testes de regressão da Etapa 3 (PLANO_DE_ACAO_CORRECOES_UX_QA.md).
+Testes de regressão da Etapa 3 do plano de correções de UX/QA.
 Cobre BE-16, BE-22, BE-30, BE-31, BE-32, BE-33, BE-34, BE-35, BE-36, BE-37
 e novas categorias SURDOCEGUEIRA e DEFICIENCIA_MULTIPLA.
 """

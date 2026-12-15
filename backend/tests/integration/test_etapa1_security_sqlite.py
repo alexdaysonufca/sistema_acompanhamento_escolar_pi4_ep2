@@ -1,5 +1,5 @@
 """
-Testes de regressão da Etapa 1 (PLANO_DE_ACAO_CORRECOES_UX_QA.md).
+Testes de regressão da Etapa 1 do plano de correções de UX/QA.
 Cobre BE-01, BE-02, BE-04, BE-05, BE-06, BE-07, BE-08, BE-09, BE-10,
 BE-11, BE-12, BE-13, BE-14 e A11Y-01.
 """
