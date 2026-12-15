@@ -18,12 +18,14 @@
 - **Projeto:** TrAcEs — Trilha de Acompanhamento Estudantil
 - **Entregável Atual:** Entregável Parcial 2 (EP2) — API RESTful Completa, Validação, Persistência SQLite e Documentação OpenAPI / Swagger UI
 - **Disciplina:** Projeto Integrado 4 (Integração de Sistemas)
+- **Docente:** Prof. Allysson Allex Araújo
+- **Tutor:** Mário Francisco de Lima
 - **Instituição:** Universidade Federal do Cariri (UFCA) — Curso de Análise e Desenvolvimento de Sistemas
 - **Estudantes:** Antonio Alex Dayson Tomaz e Maria Alexsandra Tomaz
 - **Data:** 14/12/2026
-- **Status do Projeto:** API RESTful com **86 rotas (150 operações)** `GET`, `POST`, `PUT` e `DELETE` funcionais + **autenticação JWT HS256 com 7 perfis e controle de acesso por perfil e por vínculo** (Seção 1.3) · Persistência durável em SQLite 3 (`41` tabelas em modo `WAL`, incluindo **Secretaria**, **Recursos Humanos**, **AEE**, **Contatos Obrigatórios** e **Contato de Emergência**) · **215 testes Pytest e 55 testes Vitest aprovados (270 no total)** · Frontend SPA React 18 + Vite 6 responsivo (`375px`–`1280px`), modo de alto contraste e **10 pictogramas oficiais PCD**, tendo como meta a conformidade com a WCAG 2.1 nível AA · CI local (`scripts/ci_local.py`) aprovado e workflow do GitHub Actions configurado (executa a cada *push*)
+- **Status do Projeto:** API RESTful com **86 rotas (150 operações)** `GET`, `POST`, `PUT` e `DELETE` funcionais + **autenticação JWT HS256 com 7 perfis e controle de acesso por perfil e por vínculo** (Seção 1.3) · Persistência durável em SQLite 3 (`41` tabelas em modo `WAL`, incluindo **Secretaria**, **Recursos Humanos**, **AEE**, **Contatos Obrigatórios** e **Contato de Emergência**) · **215 testes Pytest e 55 testes Vitest aprovados (270 no total)** · Frontend SPA React 18 + Vite 6 responsivo (`375px`–`1280px`), modo de alto contraste e **10 pictogramas oficiais PCD**, tendo como meta a conformidade com a WCAG 2.1 nível AA · CI local (`scripts/ci_local.py`) e GitHub Actions aprovados (`backend-ci` e `frontend-ci`, executados a cada *push*)
 
-**Documentação Complementar:** [Índice Executivo do EP2](EP2_INDICE.md) · [Registro de Testes e Persistência](TESTES.md) · [Documentação Estática Swagger](../swagger.html)
+**Documentação Complementar:** [Relatório Final do EP2](RELATORIO_FINAL_PI4_EP2.md) · [Índice Executivo do EP2](EP2_INDICE.md) · [Registro de Testes e Persistência](TESTES.md) · [Documentação Estática Swagger](../swagger.html)
 
 ---
 
@@ -181,16 +183,16 @@ Todas as respostas utilizam JSON (`Content-Type: application/json; charset=utf-8
 | `GET` / `PUT` / `DELETE` | `/api/aee/appointments/{appointment_id}` | Confirma, responde, conclui ou exclui agendamento | `200`, `204`, `400`, `404` |
 | `GET` / `POST` | `/api/aee/messages` | Troca de mensagens entre famílias, estudantes, regentes e equipe AEE | `200`, `201`, `400`, `404` |
 | `POST` / `DELETE` | `/api/aee/messages/{message_id}` e `.../read` | Marca mensagem como lida (`POST .../read`) ou exclui | `200`, `204`, `400`, `404` |
-| `GET` / `POST` | `/api/aee/documents` | Envia laudos ou materiais didáticos (`PDF`/`PNG`/`JPEG`/`TXT`/`DOCX`) p/ acessibilização | `200`, `201`, `400`, `404` |
-| `GET` / `PUT` / `DELETE` | `/api/aee/documents/{doc_id}` e `.../download` | Baixa documento ou atualiza status (`PENDENTE`/`EM_ADAPTACAO`/`ACESSIBILIZADO`) | `200`, `204`, `400`, `404` |
+| `GET` / `POST` | `/api/aee/documents` | Envia laudos ou materiais didáticos (`PDF`, `PNG`, `JPEG`, `TXT` ou `DOCX`) p/ acessibilização | `200`, `201`, `400`, `404` |
+| `GET` / `PUT` / `DELETE` | `/api/aee/documents/{doc_id}` e `.../download` | Baixa documento ou atualiza status (`PENDENTE`, `EM_ADAPTACAO` ou `ACESSIBILIZADO`) | `200`, `204`, `400`, `404` |
 | `GET` / `POST` | `/api/aee/sessions` e `/api/aee/sessions/{session_id}` | CRUD de atendimentos realizados (data, bimestre, semestre, evolução) | `200`, `201`, `204`, `400`, `404` |
 | `GET` | `/api/aee/reports/attendances` | Relatório multi-filtro (aluno, turma, série, ano, mês, bimestre, semestre, deficiência) | `200`, `400` |
 | `GET` / `POST` / `PUT` / `DELETE` | `/api/aee/pei` e `/api/aee/pei/{pei_id}` | CRUD completo do Plano Educacional Individualizado (PEI); um PEI por estudante e ano (`409`) | `200`, `201`, `204`, `400`, `404`, `409` |
 | `GET` | `/api/aee/pei/{pei_id}/export` | Gera arquivo exportável do PEI (`?format=html`, `doc` ou `md`) | `200`, `400`, `404` |
-| `GET` / `POST` / `PUT` / `DELETE` | `/api/aee/pei-annual-reports` e `.../{report_id}` | CRUD do Relatório Anual do PEI e download via `.../export?format=html`, `doc` ou `md` | `200`, `201`, `204`, `400`, `404` |
+| `GET` / `POST` / `PUT` / `DELETE` | `/api/aee/pei-annual-reports` e `.../{report_id}` | CRUD do Relatório Anual do PEI e download via `.../export` (`?format=html`, `doc` ou `md`) | `200`, `201`, `204`, `400`, `404` |
 | `GET` | `/api/aee/teacher/students-with-disabilities` | Lista alunos com deficiência nas turmas do professor regente e seu PEI | `200`, `400` |
 | `GET` / `POST` / `PUT` / `DELETE` | `/api/aee/inclusive-practices` e `.../{practice_id}` | Registro de práticas educacionais acessíveis do professor regente | `200`, `201`, `204`, `400`, `404` |
-| `GET` / `POST` / `PUT` / `DELETE` | `/api/aee/final-strategy-reports` e `.../export` | Relatório Final de Estratégias Acessíveis com exportação `HTML`/`DOC`/`MD` | `200`, `201`, `204`, `400`, `404` |
+| `GET` / `POST` / `PUT` / `DELETE` | `/api/aee/final-strategy-reports` e `.../export` | Relatório Final de Estratégias Acessíveis com exportação `HTML`, `DOC` ou `MD` | `200`, `201`, `204`, `400`, `404` |
 
 ---
 
@@ -259,7 +261,6 @@ O roteiro de API da disciplina foi escrito para uma API nova em Flask. O TrAcEs 
 | `400` com mensagem geral e erros por campo; `404` igual em consulta, atualização e exclusão; `201`, `200` e `204` sem corpo | [Seção 2.6](#26-tratamento-padronizado-de-erros-400-bad-request-e-404-not-found) | Atendido |
 | Entidade de exemplo "chamados" (`id`, `titulo`, `descricao`, `solicitante`, `prioridade`, `status`) | As mesmas regras foram aplicadas às entidades do TrAcEs (estudantes, responsáveis, turmas, Secretaria, RH e AEE); a atividade de "chamados" não faz parte deste repositório | Adaptado |
 | `TESTES.md` com operação, resultado esperado, observado, sucesso ou falha, JSON enviado e capturas | [`TESTES.md`](TESTES.md) | Atendido |
-| *Tag* de entrega no repositório | Será criada na publicação final do EP2 | Pendente |
 
 **Justificativa da adaptação:** reescrever o backend em Flask descartaria a arquitetura em camadas e os testes construídos no EP1, mudaria o pipeline de CI e acrescentaria dependências de execução, sem ganho funcional para os contratos exigidos — que são verificáveis nos mesmos endereços (`/apidocs/`, `/apispec_1.json`) e nos mesmos códigos HTTP. O Relatório Final detalha essa decisão (Seções 1.1 e 6.2).
 
@@ -651,6 +652,13 @@ curl -i -X POST http://127.0.0.1:8000/api/aee/appointments   -H "Authorization: 
 
 ### 3.2 Iniciar o Backend RESTful (API + Swagger UI + SQLite)
 
+Clone o repositório e entre na pasta do projeto:
+
+```powershell
+git clone https://github.com/alexdaysonufca/sistema_acompanhamento_escolar_pi4_ep2.git
+cd sistema_acompanhamento_escolar_pi4_ep2
+```
+
 Na raiz do projeto:
 
 ```powershell
@@ -783,7 +791,7 @@ Embora o **TrAcEs** tenha sido concebido inicialmente para aproximar famílias e
 │   ├── vitest.config.ts                    # Configuração dos testes (jsdom)
 │   ├── public/
 │   │   ├── swagger.html                    # Espelho estático offline do Swagger UI
-│   │   ├── img/                            # Avatares ilustrativos
+│   │   ├── img/                            # Logo, banner e avatares ilustrativos
 │   │   └── docs/                           # Cópia de docs/ gerada por scripts/sync_docs.py (leitor do Modo Dev)
 │   └── src/
 │       ├── main.tsx                        # Ponto de entrada do React
@@ -815,5 +823,5 @@ O workflow automatizado valida a cada `push`, `pull_request` ou disparo manual (
 
 | Integrante | Responsabilidades Principais no EP2 |
 | :--- | :--- |
-| **Antonio Alex Dayson Tomaz** | Arquitetura da API RESTful (`server.py`, `controllers.py`), implementação de `DELETE` (`204`), persistência durável no SQLite (`database.py`, `seed_data.py`), testes HTTP end-to-end e integração contínua (`ci_local.py`). |
-| **Maria Alexsandra Tomaz** | Validação de entradas (`validators.py`), estruturação da especificação OpenAPI 3.0.3 / Swagger UI (`openapi_spec.py`, `swagger.html`), registro de testes (`TESTES.md`), redação do Componente Extensionista (*"Possíveis usos da nossa API"*), atualização do `README.md` e auditoria `markdownlint`. |
+| **Antonio Alex Dayson Tomaz** | Arquitetura HTTP RESTful com `86` rotas (`server.py`, `controllers.py`, `aee_controller.py`), incluindo `DELETE` com `204`; persistência SQLite em modo `WAL` (`database.py`, `aee_repository.py`, `seed_data.py`) e armazenamento de laudos com `SHA-256` (`file_storage.py`); autenticação JWT HS256 / PBKDF2 e controle de acesso dos 7 perfis (`auth_service.py`, `access_control.py`); módulos Secretaria, RH e AEE na API; suíte Pytest com `215` testes; pipeline local (`ci_local.py`) e GitHub Actions. |
+| **Maria Alexsandra Tomaz** | Validação central de entradas (`validators.py`); especificação OpenAPI 3.0.3 / Swagger UI com `150` operações (`openapi_spec.py`, `openapi_aee.py`, `swagger.html`); telas de Secretaria, RH e AEE no frontend, com WCAG 2.1 AA, responsividade em `375px` e modo de alto contraste; 10 pictogramas oficiais PCD; suíte Vitest com `55` testes; redação do `README.md` e do Componente Extensionista (*"Possíveis usos da nossa API"*); registro em `TESTES.md` e auditoria `markdownlint`. |

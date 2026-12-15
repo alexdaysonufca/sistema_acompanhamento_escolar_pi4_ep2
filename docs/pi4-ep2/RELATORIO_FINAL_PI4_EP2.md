@@ -6,6 +6,7 @@
 - **Unidade:** Centro de Educação a Distância (CEAD) — Universidade Federal do Cariri (UFCA)
 - **Disciplina:** PROJETO INTEGRADO IV `[ADS0039]` (Integração de Sistemas)
 - **Docente:** Prof. Allysson Allex Araújo (`allysson.araujo@ufca.edu.br`)
+- **Tutor:** Mário Francisco de Lima
 - **Projeto:** TrAcEs — Trilha de Acompanhamento Estudantil
 - **Data:** 14/12/2026
 - **Integrantes da Equipe:**
