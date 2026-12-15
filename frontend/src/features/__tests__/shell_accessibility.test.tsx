@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import React from "react";
@@ -184,8 +185,13 @@ describe("Etapa 5 — Shell Global, Acessibilidade, URL Routing e JWT", () => {
       .sort();
 
     expect(optionValues).toEqual(diskDocs);
-    expect(diskDocs).not.toContain("00.REPLICAR.md");
-    expect(diskDocs).not.toContain("PLANO_DE_ACAO_PI4_EP2.md");
+    // nenhum documento exibido pode ser arquivo que o git ignora (.gitignore ou .git/info/exclude)
+    const ignorados = execFileSync(
+      "git",
+      ["ls-files", "--others", "--ignored", "--exclude-standard", "--", "."],
+      { cwd: publicEp2Dir, encoding: "utf-8" }
+    ).trim();
+    expect(ignorados).toBe("");
 
     await waitFor(() => {
       expect(screen.getByText(/Documento EP2/i)).toBeTruthy();

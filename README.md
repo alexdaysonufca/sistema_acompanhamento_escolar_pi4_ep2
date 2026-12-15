@@ -240,7 +240,7 @@ Em agendamentos, mensagens e documentos do AEE, o autor (`requester_role`/`sende
 
 ### 1.4 Requisitos Atendidos com Adaptação (Flask, `uv` e Flasgger)
 
-O roteiro de API da disciplina (`requisitos_para_api.txt`) foi escrito para uma API nova em Flask. O TrAcEs já tinha, desde o EP1, um backend em Python com Clean Architecture (4 camadas), pipeline de CI e frontend integrado. A equipe optou por **atender aos mesmos contratos sem reescrever o backend em Flask**. A tabela mostra, item a item, o que foi pedido e como foi atendido:
+O roteiro de API da disciplina foi escrito para uma API nova em Flask. O TrAcEs já tinha, desde o EP1, um backend em Python com Clean Architecture (4 camadas), pipeline de CI e frontend integrado. A equipe optou por **atender aos mesmos contratos sem reescrever o backend em Flask**. A tabela mostra, item a item, o que foi pedido e como foi atendido:
 
 | Requisito do roteiro | Como foi atendido no TrAcEs | Situação |
 | :--- | :--- | :--- |

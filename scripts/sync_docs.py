@@ -43,6 +43,12 @@ REPOSITORIO = "https://github.com/alexdaysonufca/sistema_acompanhamento_escolar_
 # Comentário em sintaxe Markdown (definição de referência "//"): não aparece no GitHub nem no leitor
 # do modo Dev, que mostraria um comentário HTML como texto (react-markdown sem rehype-raw).
 AVISO = '[//]: # "Cópia gerada por scripts/sync_docs.py a partir de {origem}. Edite o original."'
+# original mantido só localmente (ignorado pelo git): a cópia não cita o nome do arquivo
+AVISO_SEM_ORIGEM = '[//]: # "Cópia gerada por scripts/sync_docs.py. Edite o original."'
+
+
+def ignorado_no_git(caminho: Path) -> bool:
+    return subprocess.run(["git", "check-ignore", "-q", str(caminho)], cwd=RAIZ).returncode == 0
 
 
 def visiveis_no_git(pasta: Path) -> list[Path]:
@@ -137,7 +143,10 @@ def reescrever_markdown(texto: str, origem: Path, destino: Path, mapear) -> str:
 
 def com_aviso(texto: str, origem: Path) -> str:
     quebra = "\r\n" if "\r\n" in texto else "\n"
-    aviso = AVISO.format(origem=origem.relative_to(RAIZ).as_posix())
+    if ignorado_no_git(origem):
+        aviso = AVISO_SEM_ORIGEM
+    else:
+        aviso = AVISO.format(origem=origem.relative_to(RAIZ).as_posix())
     # logo depois do título (MD041: a primeira linha do arquivo deve ser o título)
     if texto.startswith("#"):
         titulo, _, resto = texto.partition(quebra)
