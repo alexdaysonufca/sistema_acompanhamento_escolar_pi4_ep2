@@ -7,7 +7,7 @@
 - **Curso:** Análise e Desenvolvimento de Sistemas (ADS)
 - **Estudantes:** Antonio Alex Dayson Tomaz (`2023009790`) e Maria Alexsandra Tomaz (`2023018799`)
 - **Data:** 14/12/2026
-- **Status Geral:** Homologado em ambiente local e CI (`86` rotas / `150` operações REST · `41` tabelas SQLite em modo `WAL` · `JWT HS256` / RBAC `7` perfis · `215` testes Pytest + `55` testes Vitest = `270` testes aprovados · `73` evidências visuais · `WCAG 2.1 AA`)
+- **Status Geral:** Homologado em ambiente local e CI (`86` rotas / `150` operações REST · `41` tabelas SQLite em modo `WAL` · `JWT HS256` / RBAC `7` perfis · `215` testes Pytest + `55` testes Vitest = `270` testes aprovados · `76` evidências visuais · `WCAG 2.1 AA`)
 
 ---
 

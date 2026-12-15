@@ -26,7 +26,7 @@ c:\pi4-ep2/
 ├── .markdownlint.json                      # Regras de qualidade Markdown (0 alertas)
 ├── pytest.ini                              # Resolução universal pythonpath = backend
 ├── README.md                               # Guia oficial da API RESTful e Componente Extensionista
-├── TESTES.md                               # Registro de testes HTTP, Pytest, Vitest e 30 evidências
+├── TESTES.md                               # Registro de testes HTTP, Pytest, Vitest e 37 capturas
 ├── scripts/
 │   └── ci_local.py                         # Executor determinístico local de toda a esteira CI
 ├── backend/
@@ -40,7 +40,7 @@ c:\pi4-ep2/
 │   └── tests/
 │       ├── conftest.py                     # Fixtures isoladas em diretórios temporários (tmp_path)
 │       ├── unit/                           # 8 suítes unitárias (domínio, CPF, notas, validadores, Secretaria/RH/AEE)
-│       └── integration/                    # 17 suítes de integração HTTP real, segurança, SQLite e persistência
+│       └── integration/                    # 25 suítes de integração HTTP real, segurança, SQLite e persistência
 ├── frontend/
 │   ├── package.json                        # Scripts: dev, typecheck, test (Vitest), build (Vite 6)
 │   ├── vite.config.ts                      # Proxy /api, /docs, /openapi.json + config Vitest
@@ -59,7 +59,7 @@ c:\pi4-ep2/
 │           ├── rh/                         # Recursos Humanos FUN, 25 cargos, terceirização, docente AEE/SRM
 │           ├── aee/                        # Módulo AEE pleno (equipe, slots, busca/matrícula, PEI, sessões)
 │           ├── shared/                     # Header, Footer, AccessibilityModal, ConfirmDialog, Pictogramas, DocsViewer
-│           └── __tests__/                  # 5 suítes Vitest + Testing Library (55 testes automatizados)
+│           └── __tests__/                  # 10 suítes Vitest + Testing Library (55 testes automatizados)
 └── docs/
     ├── swagger.html                        # Espelho estático offline da documentação OpenAPI 3.0.3
     ├── pi4-ep2/                            # Documentação oficial da entrega PI4-EP2 + 30 PNGs em evidencias/
@@ -91,4 +91,4 @@ Os números abaixo foram medidos diretamente sobre os diretórios versionados do
 | **Recursos Humanos** | `/api/rh/employees/*` | Matrícula funcional `FUN-AAAA-NNNNNN`, `25` cargos, CLT/efetivo/estágio/voluntário/terceirizado, disciplinas e marcação SRM/AEE |
 | **Módulo AEE** | `/api/aee/*` | Busca de estudante por nome/matrícula, sincronia bidirecional AEE ↔ Secretaria, reserva atômica de slots (`409`), mensagens, materiais, sessões multi-filtro, PEI e Relatório Anual exportáveis (`HTML`/`DOC`/`MD`) |
 | **Segurança & Documentação** | `/`, `/api/health`, `/api/auth/login`, `/docs`, `/apidocs/`, `/openapi.json`, `/apispec_1.json` | JWT HS256 + `PBKDF2-HMAC-SHA256`, RBAC `7` perfis, `86` rotas (`150` operações), `50` schemas OpenAPI 3.0.3 e Swagger UI `5.36.0` |
-| **Acessibilidade & Qualidade** | `AccessibilityModal`, `DisabilityPictogramBadges`, `ConfirmDialog`, `ci_local.py` | `10` pictogramas oficiais PCD (`128×128`), Alto Contraste AAA (`>= 7:1`), mobile `375px`, `270` testes automatizados e `73` evidências PNG |
+| **Acessibilidade & Qualidade** | `AccessibilityModal`, `DisabilityPictogramBadges`, `ConfirmDialog`, `ci_local.py` | `10` pictogramas oficiais PCD (`128×128`), Alto Contraste AAA (`>= 7:1`), mobile `375px`, `270` testes automatizados e `76` evidências PNG |

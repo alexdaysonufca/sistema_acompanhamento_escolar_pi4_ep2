@@ -51,7 +51,7 @@ No **EP2**, o **TrAcEs** evoluiu do MVP acadêmico inicial para um **sistema esc
 | **Tipagem Frontend** | `npm run typecheck` (`tsc --noEmit`) | `0` erros |
 | **Testes Frontend** | `npm run test` (`vitest run`) | **`55` testes aprovados** (`10` suítes, `100%`) |
 | **Build de Produção** | `npm run build` (`vite build`) | Aprovado com code-splitting ativo |
-| **Evidências Visuais** | Navegação real no Chrome (`docs/pi4-ep2/evidencias/`) | **`73` capturas PNG** (`01-` a `35-` do registro do EP2, incluindo `07b-`, com código-fonte e terminal do CI; na reauditoria final, `14` do roteiro na Swagger UI, `8` telas, `8` da documentação na Swagger UI, `6` de código-fonte e o terminal do CI) |
+| **Evidências Visuais** | Navegação real no Chrome (`docs/pi4-ep2/evidencias/`) | **`76` capturas PNG** (`01-` a `35-` do registro do EP2, incluindo `07b-`, com código-fonte e terminal do CI; na reauditoria final, `14` do roteiro na Swagger UI, `8` telas, `8` da documentação na Swagger UI, `6` de código-fonte e o terminal do CI; na publicação, `3` do GitHub: commits e Actions) |
 
 ---
 

@@ -49,7 +49,7 @@ frontend/src/
     ├── rh/                           # Servidores FUN, 25 cargos, vínculo/terceirização, atuação SRM/AEE
     ├── aee/                          # Módulo AEE pleno (equipe, slots, busca/matrícula, PEI, sessões, relatórios)
     ├── shared/                       # Header, Footer, AccessibilityModal, ConfirmDialog, Pictogramas, DocsViewer
-    └── __tests__/                    # 5 suítes Vitest (55 testes automatizados)
+    └── __tests__/                    # 10 suítes Vitest (55 testes automatizados)
 ```
 
 ---

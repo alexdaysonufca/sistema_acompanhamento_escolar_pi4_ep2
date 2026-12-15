@@ -47,7 +47,7 @@ Diferentemente de uma API isolada apenas com rotas de exemplo, o desafio exigiu 
 
 A tabela a seguir sintetiza a correspondência entre os objetivos do EP2 e a implementação realizada no projeto TrAcEs:
 
-| Requisito do EP2 | Como Foi Atendido no Projeto TrAcEs | Artefatos e Evidências Verificáveis | Situação |
+| Requisito ou Entrega do EP2 | Como Foi Atendido no Projeto TrAcEs | Artefatos e Evidências Verificáveis | Situação |
 | :--- | :--- | :--- | :--- |
 | API RESTful com todas as rotas funcionais (`GET`, `POST`, `PUT`, `DELETE`) | Implementação de `86` caminhos (`150` operações) cobrindo Sistema, Autenticação JWT com controle de acesso por perfil e por vínculo (`7` perfis), Estudantes, Responsáveis/Vínculos, Turmas, Boletim, Avaliações, Notas, Horários/Chamada Docente real, Avisos, **Secretaria** (com contatos obrigatórios e Contato de Emergência), **Recursos Humanos** e **Atendimento Educacional Especializado (AEE)** | [`backend/src/presentation/server.py`](https://github.com/alexdaysonufca/sistema_acompanhamento_escolar_pi4_ep2/blob/main/backend/src/presentation/server.py), [`controllers.py`](https://github.com/alexdaysonufca/sistema_acompanhamento_escolar_pi4_ep2/blob/main/backend/src/presentation/controllers.py), [`aee_controller.py`](https://github.com/alexdaysonufca/sistema_acompanhamento_escolar_pi4_ep2/blob/main/backend/src/presentation/aee_controller.py) | Concluído |
 | Validação de entradas (`400`) e tratamento consistente (`404` / `204`) | Módulo `validators.py` reutilizado nas rotas `POST`/`PUT`, retornando `400` com mapa `errors`, `404` idêntico entre `GET`/`PUT`/`DELETE`, `204` com `0` bytes no `DELETE` e `413` para payloads acima de `8 MB` | [`backend/src/presentation/validators.py`](https://github.com/alexdaysonufca/sistema_acompanhamento_escolar_pi4_ep2/blob/main/backend/src/presentation/validators.py), [`TESTES.md`](TESTES.md) | Concluído |
@@ -256,7 +256,7 @@ npm run build
 
 ![GitHub Actions — jobs backend-ci e frontend-ci aprovados, com os artefatos dos testes](evidencias/github/github-03-execucao-ci.png)
 
-### Matriz Integral de Evidências Capturadas (`37` capturas da reauditoria final em `docs/pi4-ep2/evidencias/`)
+### Matriz Integral de Evidências Capturadas (`37` capturas da reauditoria final e `3` do GitHub em `docs/pi4-ep2/evidencias/`)
 
 | Evidência | Escopo Demonstrado | Arquivo |
 | :--- | :--- | :--- |
@@ -297,6 +297,9 @@ npm run build
 | Código-fonte — `test_http_api_full.py` | Teste HTTP: cadastro e exclusão sobrevivem ao reinício do servidor no mesmo SQLite | [`codigo-05-teste-persistencia.png`](evidencias/reauditoria-final/codigo-05-teste-persistencia.png) |
 | Código-fonte — `auth_service.py` | Senhas com PBKDF2-HMAC-SHA256 e token JWT HS256 emitido, assinado e validado | [`codigo-06-autenticacao-jwt.png`](evidencias/reauditoria-final/codigo-06-autenticacao-jwt.png) |
 | Terminal — `python scripts/ci_local.py` | Saída real (trecho com o resultado de cada etapa): `215` Pytest, `55` Vitest, `tsc`, `vite build`, documentação e as `8` etapas aprovadas | [`ci-local-terminal.png`](evidencias/reauditoria-final/ci-local-terminal.png) |
+| GitHub — Commits | Histórico da `main` com autoria individual e coautoria nos commits compartilhados | [`github-01-commits.png`](evidencias/github/github-01-commits.png) |
+| GitHub — Actions | Execuções do workflow `CI - TrAcEs` aprovadas a cada *push* | [`github-02-actions.png`](evidencias/github/github-02-actions.png) |
+| GitHub — Execução do CI | Jobs `backend-ci` e `frontend-ci` aprovados e artefatos `pytest-results-report` e `vitest-results-report` | [`github-03-execucao-ci.png`](evidencias/github/github-03-execucao-ci.png) |
 
 ### Galeria de Evidências Visuais
 
