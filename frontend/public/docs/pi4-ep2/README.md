@@ -249,7 +249,7 @@ Em agendamentos, mensagens e documentos do AEE, o autor (`requester_role`/`sende
 | API RESTful com todas as rotas do projeto funcionais | `86` caminhos (`150` operações) com `GET`, `POST`, `PUT` e `DELETE` cobrindo estudantes, responsáveis, turmas, docentes, Secretaria, Recursos Humanos e AEE, com persistência em SQLite e autenticação JWT para os 7 perfis | [Seção 1.2](#12-mapa-completo-de-endpoints-86-caminhos--150-operações) e [Seção 2](#2-exemplos-de-requisição-e-resposta-da-api) | Atendido |
 | Documentação de toda a API (rotas, recursos etc.) | Especificação **OpenAPI 3.0.3** exibida no Swagger UI ao vivo (`/docs` e `/apidocs/`), em JSON (`/openapi.json` e `/apispec_1.json`) e em versão offline ([`docs/swagger.html`](../swagger.html)). Cada operação tem descrição, *tag*, parâmetros de caminho `integer` obrigatórios, corpo com tipos, campos obrigatórios e exemplos, e códigos de resposta (`200`, `201`, `204`, `400`, `401`, `403`, `404`, `409`, `413` e `415`) | [Seção 1.1](#11-links-da-documentação-da-api) | Atendido |
 | README com instruções claras de como testar a API, exemplos de requisição e resposta, link para a documentação e instruções para executá-la localmente | Links da documentação, exemplos `curl` com o JSON enviado e a resposta esperada, execução local do backend e do frontend e as formas de teste (Pytest, Vitest, CI local e Swagger UI) | [Seções 1.1](#11-links-da-documentação-da-api), [2](#2-exemplos-de-requisição-e-resposta-da-api) e [3](#3-como-executar-localmente-e-testar-a-api) | Atendido |
-| [Componente Extensionista] Seção *"Possíveis usos da nossa API"* | Cinco cenários reais: escolas públicas de pequeno porte, cursos livres, projetos sociais, integração com chatbots e redes de educação inclusiva | [Seção 4](#4-componente-extensionista---possíveis-usos-da-nossa-api) | Atendido |
+| Componente Extensionista: seção *"Possíveis usos da nossa API"* | Cinco cenários reais: escolas públicas de pequeno porte, cursos livres, projetos sociais, integração com chatbots e redes de educação inclusiva | [Seção 4](#4-componente-extensionista---possíveis-usos-da-nossa-api) | Atendido |
 | Uso adequado dos métodos HTTP (critério de avaliação) | `GET` consulta (`200`), `POST` cadastra (`201`), `PUT` atualiza preservando o `id` (`200`) e `DELETE` exclui com `204` sem corpo; `400` com erros por campo e `404` com a mesma mensagem em consulta, atualização e exclusão | [Seção 2.6](#26-tratamento-padronizado-de-erros-400-bad-request-e-404-not-found) | Atendido |
 
 ### 1.5 Decisões Técnicas da Equipe
@@ -808,7 +808,7 @@ Embora o **TrAcEs** tenha sido concebido inicialmente para aproximar famílias e
 └── docs/
     ├── swagger.html                        # Espelho estático offline da documentação OpenAPI 3.0.3
     ├── assets/                             # Acervo das entregas anteriores: wireframes, protótipos, diagramas e prints do CI do EP1
-    ├── pi4-ep2/                            # Documentação do EP2 e evidencias/ (todas as capturas desta entrega: registro do EP2, roteiro na Swagger UI, reauditoria final e GitHub)
+    ├── pi4-ep2/                            # Documentação do EP2 e evidencias/ (todas as capturas desta entrega: registro do EP2, roteiro na Swagger UI, reauditoria final, GitHub e recortes usados no relatório final)
     ├── pi4-ep1/                            # Histórico consolidado da entrega PI4-EP1
     └── pi2-ep2 .. pi3-ep3/                 # Histórico evolutivo do TrAcEs nos PIs anteriores
 ```
